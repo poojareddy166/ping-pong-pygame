@@ -3,6 +3,7 @@ from game.game_engine import GameEngine
 
 # Initialize pygame/Start application
 pygame.init()
+pygame.mixer.init()  # Initialize sound system
 
 # Screen dimensions
 WIDTH, HEIGHT = 800, 600
@@ -19,6 +20,7 @@ FPS = 60
 
 # Game loop
 engine = GameEngine(WIDTH, HEIGHT)
+engine.ball.engine = engine  # Reference for sound playback
 
 def main():
     running = True
@@ -31,6 +33,11 @@ def main():
         engine.handle_input()
         engine.update()
         engine.render(SCREEN)
+
+        # ---- Game Over Check ----
+        if engine.check_game_over(SCREEN):
+            engine.show_replay_options(SCREEN)
+        # -------------------------
 
         pygame.display.flip()
         clock.tick(FPS)
